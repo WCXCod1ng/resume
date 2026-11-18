@@ -21,42 +21,82 @@
   https://github.com/WCXCod1ng}
  
 \section{\faGraduationCap\  教育背景}
-\datedsubsection{\textbf{南京大学}, 南京, 江苏}{2024 -- 至今}
+\datedsubsection{\textbf{南京大学}, 南京, 江苏}{2024.09 -- 2027.06}
 \textit{在读硕士研究生}\ 计算机科学与技术, 预计 2027 年 6 月毕业
-\datedsubsection{\textbf{南京审计大学}, 南京, 江苏}{2020 -- 2024}
+\datedsubsection{\textbf{南京审计大学}, 南京, 江苏}{2020.09 -- 2024.06}
 \textit{学士}\ 计算机科学与技术
 
 \section{\faCogs\ IT 技能}
 % increase linespacing [parsep=0.5ex]
 \begin{itemize}[parsep=0.5ex]
-  \item 掌握C++11，并熟悉C++14/17/20常见的新特性；了解Golang、Python等其他编程语言
-  \item 熟悉HTTP、TCP、UDP等常见网络协议，了解Linux环境下的Socket编程、高性能网络开发模型
-  \item 熟悉Redis的基本用法，理解其常见数据类型、分布式锁等；掌握MySQL的增删改查操作，了解事务、索引等
-  \item 熟悉STL中vector、map、set等常见容器的源码；了解常见的设计模式
-  % \item 会使用C++相关的编译构建工具、调试工具等
+  \item 掌握C++11，理解其面向对象、多态等特性；熟悉vector、智能指针等常见的STL容器。
+  \item 熟悉Golang，熟悉slice、map、GMP、GC等底层原理，有相关的实践经验。
+  \item 掌握常见的Agent知识，包括MCP、Agent Skills、Memory、RAG、不同推理模式（ReAct、Reflection、Plan\&Execute）等；了解业界主流的Agent产品，如OpenClaw、Harmes Agent等；有使用LangGraph搭建过Agent系统、使用Agent工具的实践经验。
+  \item 熟悉TCP/IP网络协议栈，熟悉I/O多路复用。
+  \item 理解MySQL，理解其事务、锁、索引等核心知识；理解Redis，有利用其实现分布式锁、延迟队列的实践经验；熟悉Kafka的原理和使用。
+  \item 了解k8s的核心概念、基本原理和使用。
+\end{itemize}
+
+\section{\faInfo\ 论文}
+\datedsubsection{\textit{\textbf{HyBinMAS: LLM-Powered Hybrid Analysis for Function Name Recovery of Stripped Binaries}}}{}
+\role{\textbf{ASE'26 (CCF-A)，第一作者}}{Agent, Function Name Recovery, Reverse Engineering, Dynamic Analysis}
+
+\begin{itemize}
+    \item 提出一种新的二进制函数名称恢复技术范式，将二进制函数名称恢复建模为“\textbf{基于证据驱动的状态更新过程}”（区别于已有的单次简单生成过程）。
+
+    \item 设计一种新的数据结构\textbf{Attributed Call Graph}（$ACG$），用于组织程序的过程间依赖信息，并用于函数名称恢复的Agent Memory；实现调用图增强算法利用动态调用信息完善静态调用图。
+
+    \item 搭建安卓native库的执行环境：通过集成Frida，\textbf{实现对目标二进制函数细粒度执行信息的捕获、对二进制函数间调用关系的捕获}，为状态更新提供事实依据；通过结合Agent，实现对指定目标二进制函数的动态执行。
+
+    \item 使用多Agent技术实现“基于证据驱动的状态更新过程”：包含三类Agent：\textbf{SemanticRestorer、TestGenerator和ExecutionValidator}；将整个多Agent框架设计为基于Reflection推理模式。
+
+    \item 实验效果表明HyBinMAS优于现有的SOTA，同时也优于纯LLM（包括DeepSeek-R1、GPT-5、Claude Sonnet 4）。
 \end{itemize}
 
 \section{\faUsers\ 实习/项目经历}
+\datedsubsection{\textbf{腾讯 WXG}}{2026年5月 -- 2026年8月}
+\role{摇优惠开发实习生}{后端开发，C++, Agent}
+参与微信支付“摇一摇优惠”后端研发，负责“同品牌券包”核心业务能力建设；推进 UIN 64 位大规模代码升级，并基于 Agent Skill 提升代码迁移与测试效率；优化曝领核数据计算链路，提升任务时效性与计算性能。
+\begin{itemize}
+    \item 完成“同品牌券包”活动C端的曝光、领券、核销的全流程后端实现、B端与OP端的活动管理后端实现。使用基于事件中心的事务消息+两阶段额度扣减+多步骤幂等的方式共同实现领券的防超发；针对同品牌券包一次参与需要发多张券的问题，使用协程池并行发券来提升发券性能，整体性能提升接近2倍；使用乐观锁解决同品牌券包多张券批次独占的问题。
+    \item 解决使用uint32作为uin的技术债问题，完成摇一摇优惠项目所涉及的53个模块uin升级64位的操作。总结出针对不同场景下的uin64的正确升级方式，提炼出有效的Agent Skill，极大地提升了升级效率；同时实现了专门用于测试uin64升级正确性的Agent Skill，减轻测试负担；并在此基础上实现基于Reflection + ReAct + Plan\&Execute推理模式和分层记忆的多Agent Workflow。
+    \item 优化现有数据计算任务供推荐侧使用：将摇优惠“曝领核”数据的粒度从天级优化为小时级，天级核销数据计算时间从12min减少为30s、总计算任务加快6倍；增强现有活动数据表计算任务，新增活动类型字段、减少下游任务的额外计算开销。
+\end{itemize}
+
+
+\datedsubsection{\textbf{南京荣耀软件研究所}}{2025年6月 -- 2025年10月}
+\role{实习}{通软开发实习生}
+作为核心主力参与Agent在二进制函数语义恢复中的作用的研究：提出一种新的二进制函数语义恢复方法，并且据此产出一篇第一作者的CCF-A (ASE '26): ``HyBinMAS: LLM-Powered Hybrid Analysis for Function Name Recovery of Stripped Binaries"
+
+使用LangGraph将Agent工作流落地，包括：
+\begin{itemize}
+    \item 通过图节点+全局状态实现多Agent二进制函数语义恢复的工作流
+    \item 基于开源C/C++项目搭建RAG系统提升语义恢复的准确性
+    \item 实现LLM作为评估器评估Agent系统的效果，保证评估的准确性与效率
+    \item 使用滑动窗口+摘要的方式优化上下文占用情况
+    \item 搭建双层沙箱，保证hook代码和二进制执行的安全性
+\end{itemize}
+
+\datedsubsection{\textbf{Go-Zero分布式售票系统}}{2026年1月 -- 2026年3月}
+\role{个人项目}{Go, Redis, MySQL, Kafka}
+针对演唱会票务的高并发场景，搭建了基于Redis、MySQL和Kafka的微服务架构，实现了从抢票锁座到支付出票的全链路逻辑。
+\begin{itemize}
+    \item 在原始MySQL行锁的基础上，通过引入Redis SETNX 解决海量MySQL行锁冲突的问题；利用Redis BitMap存储座位状态，优化前端高频拉取导致的性能开销和带宽消耗。
+    \item 引入Kafka消息队列对下单流程进行异步削峰，提升系统的高并发抗压能力和峰值吞吐量。
+    \item 基于Redis ZSet实现秒级精度的延迟队列实现订单的超时取消；为了应对极端情况下Redis宕机导致的消息丢失问题，通过异步任务实现高效扫表补偿，保证系统的最终一致性。
+    \item 使用DTM-Saga模式构建分布式事务，通过其子事务屏障机制解决分布式事务中的空补偿、悬挂和幂等，保证“扣款-出票”跨微服务事务的最终一致性。
+\end{itemize}
+
 \datedsubsection{\textbf{基于C++20协程的高性能Web框架}}{2025年9月 -- 2025年12月}
 \role{个人项目}{C++}
-以muduo库作为蓝本，使用Epoll的ET模式取代原有的LT模式；在此基础上实现了包含基于Radix Tree的HTTP路由机制、AOP中间件机制和数据库连接池的后端Web框架的开发；使用C++20引入的协程机制提升Web框架业务处理的并发能力。
+以muduo库作为网络底座；在此基础上仿照Gin实现了包含基于Radix Tree的HTTP路由机制、AOP中间件机制和数据库连接池的后端Web框架的开发；使用C++20引入的协程机制提升Web框架业务处理的并发能力。
 \begin{itemize}
   \item 将muduo库中的Epoll的LT模式重构为ET模式，减少系统调用次数，提升高并发下的吞吐量。
-  \item 设计并实现了基于Radix Tree的HTTP路由分发机制，在路径查找时间复杂度上优于传统的正则匹配或哈希表查找；实现了基于责任链模式的中间件机制，支持全局与路由组级别的切面处理（日志、鉴权等）；集成MySQL连接池。
-  \item 除了引入业务线程池避免阻塞IO操作，还引入了C++20的协程机制，并实现了协程调度器以提升业务处理的并发能力。
+  \item 设计并实现了基于Radix Tree的HTTP路由分发机制，在路径查找时间复杂度上优于传统的正则匹配或哈希表查找；实现了基于责任链模式的中间件机制，支持全局与路由组级别的切面处理（日志、鉴权等）。
+  \item 引入了C++20的协程机制，进一步增强高并发的吞吐量，目前已经完成了数据库操作的协程适配工作。
   \item 使用对象池解决业务处理过程中频繁的堆分配开销。
 \end{itemize}
 
-\datedsubsection{\textbf{南京荣耀软件研究所}}{2025年7月 -- 2025年9月}
-\role{实习}{二进制逆向}
-\begin{onehalfspacing}
-作为主力参与二进制逆向Agent平台的研发与实现。该平台基于混合分析和多Agent的机制，能够自动化地对给定的安卓native库文件进行动静态混合分析，并利用多Agent架构对这些信息进行推理，实现对目标二进制函数的函数名恢复任务。
-\begin{itemize}
-  \item 搭建安卓native库的执行环境：通过集成Frida，实现对目标二进制函数执行信息的捕获、对二进制函数间调用关系的捕获；通过结合Agent，实现对指定目标二进制函数的动态执行
-  \item 实现基于Ghidra的静态分析流程的构建，包括提取汇编、伪C代码、签名、静态调用图；设计调用图增强算法利用动态调用信息完善静态调用图
-  \item 通过在调用图上按照逆拓扑序遍历，以及动态更新调用图，赋予Agent感知目标函数的调用关系的能力，以提升恢复效果。
-\end{itemize}
-\end{onehalfspacing}
 
 % \datedsubsection{\textbf{\LaTeX\ 简历模板}}{2015 年5月 -- 至今}
 % \role{\LaTeX, Python}{个人项目}
@@ -76,11 +116,14 @@
 %  \item main contribution
 %\end{itemize}
 
-\section{\faHeartO\ 竞赛经历}
+\section{\faHeartO\ 竞赛与荣誉}
 \datedline{全国二等奖，蓝桥杯算法竞赛}{2022年12月}
 \datedline{江苏省二等奖，全国大学生数学建模竞赛}{2022年12月}
 
-% \section{\faInfo\ 其他}
+\datedline{硕士研究生比亚迪奖学金}{2026年10月}
+\datedline{研究生学业奖学金二等奖}{2026年11月}
+
+% \section{\faCogs \ 其他}
 % % increase linespacing [parsep=0.5ex]
 % \begin{itemize}[parsep=0.5ex]
 %   \item 语言: 英语 - 六级
