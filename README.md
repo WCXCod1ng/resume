@@ -123,9 +123,22 @@ xelatex myresume-zh_CN
 
 ### FontAwesome
 
-首先在 [Font Awesome Icons](http://fortawesome.github.io/Font-Awesome/icons/) 上选中自己想使用的图标，然后在 [fontawesomesymbols-generic.tex](https://github.com/billryan/resume/blob/zh_CN/fontawesomesymbols-generic.tex) 中找到相应的宏, 将其作为普通文本一样使用。
-如果不需要使用 FontAwesome 字体的把那些宏去掉即可。
-其他的可以自行参考相应 cls 和 tex 文件。
+模板自带 Font Awesome 4.6.3，图标命令可以直接用于标题或正文。
+
+| 用途 | 命令 |
+| --- | --- |
+| 竞赛、荣誉与奖项 | `\faTrophy` |
+| 实习与工作经历 | `\faBriefcase` |
+| 编程与技术技能 | `\faCode` |
+| 证书与资质 | `\faCertificate` |
+| 项目经历 | `\faCubes` |
+| 教育背景 | `\faGraduationCap` |
+
+```tex
+\section{\faTrophy\ 竞赛经历}
+```
+
+末尾的 `\ ` 在图标和标题之间插入一个空格。完整的命令列表见 [fontawesomesymbols-generic.tex](fontawesomesymbols-generic.tex)。
 
 ### 实践参考
 
