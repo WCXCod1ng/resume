@@ -25,11 +25,16 @@ Bachelor's degree in Computer Science and Technology
   \item Built C++ backend services for WeChat Pay coupon bundles, from claiming through redemption. Prevented over-issuance with transactional messaging, two-stage quota deduction, and idempotent processing.
   \item Nearly doubled batch issuance performance by issuing coupons concurrently with a coroutine pool. Used optimistic locking to prevent competing requests from claiming the same coupon batch.
   \item Migrated user IDs from 32 to 64 bits across \textbf{53 modules} and automated migration checks. Reduced daily redemption processing from \textbf{12 minutes to 30 seconds} and sped up the overall reporting job \textbf{6$\times$}.
+  \item Extended the same-brand coupon bundle to cover customer-facing offer impressions and campaign management for merchants and operations teams. Sent transactional events through the central event service and applied idempotency checks at multiple stages.
+  \item Documented migration patterns for different uses of 32-bit user IDs and built separate agent skills for code migration and correctness testing. Orchestrated them in a multi-agent workflow using Reflection, ReAct, Plan-and-Execute, and layered memory.
+  \item Increased the reporting granularity for recommendation systems from daily to hourly across impressions, claims, and redemptions. Added campaign type to the computed activity table to reduce downstream processing.
 \end{itemize}
 
 \datedsubsection{\textbf{HONOR, Nanjing} --- Software Engineering Intern}{Jun. -- Oct. 2025}
 \begin{itemize}
   \item Collected native Android function traces with Frida and used runtime call edges to enrich static call graphs for function name recovery. The research led to a first-author ASE 2026 paper.
+  \item Implemented the multi-agent workflow in LangGraph with graph nodes and shared state. Built a retrieval-augmented generation system over open-source C/C++ projects to improve semantic recovery.
+  \item Used an LLM evaluator to assess recovery quality and managed context with a sliding window and summaries. Built a two-layer sandbox to isolate instrumentation code and binary execution.
 \end{itemize}
 
 \section{\faCubes\ Selected Projects}
@@ -38,11 +43,17 @@ Bachelor's degree in Computer Science and Technology
   \item Switched muduo's Linux \texttt{epoll} event loop from level-triggered to edge-triggered notifications to reduce repeated readiness events under concurrent load.
   \item Integrated C++20 coroutines into database operations and reused request-processing objects through a pool to reduce repeated heap allocations.
   \item Implemented radix-tree HTTP routing, route-group middleware, and a database connection pool.
+  \item Designed the Gin-inspired middleware as a chain of responsibility with global and route-group scopes for logging and authentication. Used radix-tree path traversal for route matching.
 \end{itemize}
 
+\newpage
+\section{\faCubes\ Selected Projects (continued)}
 \datedsubsection{\textbf{Distributed Ticketing System} --- Go, Redis, MySQL, Kafka}{Jan. -- Mar. 2026}
 \begin{itemize}
   \item Reduced MySQL row-lock contention with Redis seat locks and buffered order bursts with Kafka. Used a Redis sorted-set delay queue and database reconciliation to recover missed order expirations.
+  \item Built a go-zero microservice workflow for concert ticketing from seat reservation through payment and ticket issuance. Used Redis \texttt{SETNX} for reservations and bitmaps to cut the cost and bandwidth of frequent seat-status polling.
+  \item Used second-level expiration deadlines and an asynchronous database scan to recover missed cancellations after Redis failures.
+  \item Coordinated payment and ticket issuance with DTM Saga. Its sub-transaction barriers handled compensation before execution, late execution after compensation, and duplicate retries.
 \end{itemize}
 
 \section{\faCode\ Technical Skills}
@@ -51,11 +62,17 @@ Bachelor's degree in Computer Science and Technology
 \textbf{Data systems} (MySQL, Redis, Kafka)
 
 \section{\faFileTextO\ Publication}
-\textbf{First author, ASE 2026.} \href{https://doi.org/10.1145/3832783.3837532}{HyBinMAS: LLM-Powered Hybrid Analysis for Function Name Recovery of Stripped Binaries}.
+\textbf{First author, ASE 2026 (CCF-A).} \href{https://doi.org/10.1145/3832783.3837532}{HyBinMAS: LLM-Powered Hybrid Analysis for Function Name Recovery of Stripped Binaries}.
+\begin{itemize}
+  \item Formulated stripped-binary function name recovery as iterative, evidence-driven state updates. Designed an Attributed Call Graph to retain interprocedural dependencies as agent memory and merge dynamic call edges into the static graph.
+  \item Built an Android native-library runtime with Frida instrumentation to collect fine-grained execution traces and call relationships. Enabled agents to run selected functions and use the resulting traces as evidence.
+  \item The reflective workflow used SemanticRestorer, TestGenerator, and ExecutionValidator agents. In experiments, HyBinMAS outperformed prior methods and standalone LLMs including DeepSeek-R1, GPT-5, and Claude Sonnet 4.
+\end{itemize}
 
 \section{\faTrophy\ Honors}
-\datedline{BYD Graduate Scholarship and Second-Class Graduate Academic Scholarship}{2026}
-\datedline{Lanqiao Cup National Second Prize (Algorithm Competition)}{2022}
-\datedline{China Undergraduate Mathematical Contest in Modeling, Jiangsu Second Prize}{2022}
+\datedline{BYD Graduate Scholarship}{Oct. 2026}
+\datedline{Second-Class Graduate Academic Scholarship}{Nov. 2026}
+\datedline{Lanqiao Cup National Second Prize (Algorithm Competition)}{Dec. 2022}
+\datedline{China Undergraduate Mathematical Contest in Modeling, Jiangsu Second Prize}{Dec. 2022}
 
 \end{document}
